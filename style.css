@@ -1,0 +1,136 @@
+:root {
+  --bg0: #100d18;
+  --bg1: #281830;
+  --panel: rgba(24, 15, 35, 0.82);
+  --line: rgba(241, 168, 120, 0.32);
+  --text: #fff4ea;
+  --muted: #e2bfa7;
+}
+
+* { box-sizing: border-box; }
+
+html,
+body {
+  margin: 0;
+  min-height: 100%;
+}
+
+body {
+  font-family: "Plus Jakarta Sans", "Segoe UI", sans-serif;
+  color: var(--text);
+  background:
+    radial-gradient(circle at 14% 14%, #54324f 0%, transparent 35%),
+    radial-gradient(circle at 84% 84%, #583625 0%, transparent 32%),
+    linear-gradient(155deg, var(--bg0), var(--bg1));
+}
+
+.layout {
+  width: min(1320px, 96vw);
+  margin: 20px auto;
+  display: grid;
+  grid-template-columns: 320px 1fr;
+  gap: 14px;
+}
+
+.hero,
+.panel {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  backdrop-filter: blur(7px);
+}
+
+.hero {
+  grid-column: 1 / -1;
+  padding: 18px 22px;
+}
+
+.eyebrow {
+  margin: 0;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  font-size: 0.72rem;
+  color: var(--muted);
+}
+
+.hero h1 {
+  margin: 8px 0;
+  font-size: clamp(1.9rem, 4vw, 2.7rem);
+}
+
+.hero p {
+  margin: 0;
+  color: var(--muted);
+}
+
+.panel { padding: 14px; }
+
+.controls {
+  display: grid;
+  align-content: start;
+  gap: 10px;
+}
+
+.controls h2 {
+  margin: 0 0 4px;
+  font-size: 1rem;
+}
+
+label {
+  display: grid;
+  gap: 4px;
+  color: var(--muted);
+}
+
+select,
+input[type="range"] {
+  width: 100%;
+}
+
+label span {
+  color: #ffd6a7;
+  font-weight: 700;
+}
+
+.buttons {
+  display: grid;
+  gap: 8px;
+}
+
+button {
+  border: 1px solid rgba(255, 206, 148, 0.45);
+  border-radius: 9px;
+  padding: 9px 12px;
+  background: linear-gradient(130deg, #4a2c4a, #7a4d3a);
+  color: var(--text);
+  font-weight: 650;
+  cursor: pointer;
+}
+
+button:hover { filter: brightness(1.08); }
+
+.stats {
+  border-top: 1px dashed rgba(255, 197, 134, 0.35);
+  padding-top: 8px;
+  color: var(--muted);
+  font-size: 0.9rem;
+  line-height: 1.45;
+}
+
+.plots {
+  display: grid;
+  gap: 10px;
+}
+
+canvas {
+  width: 100%;
+  height: auto;
+  border-radius: 10px;
+  border: 1px solid rgba(255, 188, 132, 0.25);
+  background: linear-gradient(180deg, #2a1932, #1a101f);
+  display: block;
+}
+
+@media (max-width: 980px) {
+  .layout { grid-template-columns: 1fr; }
+}

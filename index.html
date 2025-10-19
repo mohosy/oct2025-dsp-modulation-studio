@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DSP Modulation Studio</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="layout">
+    <header class="hero">
+      <p class="eyebrow">Signal Processing Lab</p>
+      <h1>DSP Modulation Studio</h1>
+      <p>Interactive AM, FM, and PM waveform synthesis with live spectrum analysis.</p>
+    </header>
+
+    <aside class="panel controls">
+      <h2>Signal Controls</h2>
+      <label>
+        Mode
+        <select id="mode">
+          <option value="AM" selected>Amplitude Modulation (AM)</option>
+          <option value="FM">Frequency Modulation (FM)</option>
+          <option value="PM">Phase Modulation (PM)</option>
+        </select>
+      </label>
+      <label>
+        Carrier Frequency
+        <input id="carrier" type="range" min="20" max="200" value="92" />
+        <span id="carrierVal">92 Hz</span>
+      </label>
+      <label>
+        Mod Frequency
+        <input id="mod" type="range" min="1" max="40" value="9" />
+        <span id="modVal">9 Hz</span>
+      </label>
+      <label>
+        Depth / Index
+        <input id="depth" type="range" min="5" max="150" value="64" />
+        <span id="depthVal">0.64</span>
+      </label>
+      <label>
+        Noise Floor
+        <input id="noise" type="range" min="0" max="25" value="4" />
+        <span id="noiseVal">4%</span>
+      </label>
+      <div class="buttons">
+        <button id="toggleBtn" type="button">Pause</button>
+        <button id="burstBtn" type="button">Burst Envelope</button>
+      </div>
+      <div id="stats" class="stats"></div>
+    </aside>
+
+    <section class="panel plots">
+      <canvas id="waveCanvas" width="1100" height="340"></canvas>
+      <canvas id="specCanvas" width="1100" height="300"></canvas>
+    </section>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>
